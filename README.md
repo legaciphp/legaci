@@ -9,8 +9,6 @@ php legaci serve
 curl http://127.0.0.1:8000/
 ```
 
-Until `legaci/legaci` is on Packagist, clone this repository and run `composer install` and `cp .env.example .env` instead.
-
 ## Layout
 
 A Legaci app is a set of modules. Each module in `modules/` owns its routes, input and output classes, services, migrations, and tests, and other modules may use only its `Contracts\` and `Events\` classes. `php legaci modules:check` enforces that. Inside a module, code is grouped by feature, and controllers declare their routes with attributes.
@@ -31,7 +29,7 @@ A Legaci app is a set of modules. Each module in `modules/` owns its routes, inp
 
 `php legaci make:module Billing` creates a module, then `php legaci make:controller Billing/Invoices/InvoiceController` adds a controller to it.
 
-Run `php legaci migrate` to create the SQLite database with its `users` and `api_tokens` tables. `php legaci token:create 1` issues a token for user 1, and `GET /me` with `Authorization: Bearer <token>` returns that user.
+Run `php legaci migrate` to create the SQLite database with its `users` and `api_tokens` tables, then `php legaci accounts:demo-user` to add a user to try the API with. `php legaci token:create 1` issues a token for user 1, and `GET /me` with `Authorization: Bearer <token>` returns that user.
 
 Your API's OpenAPI document is served at `/openapi.json`, generated from your controllers and input and output classes. `php legaci openapi:export --output=openapi.json` writes it to a file. `php legaci sdk:typescript --output=sdk/client.ts` generates a typed TypeScript client from it.
 
