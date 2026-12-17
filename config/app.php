@@ -12,4 +12,8 @@ return [
 
     'timezone' => env('APP_TIMEZONE', 'UTC'),
 
+    // JSON field names for input and output classes: 'snake' turns
+    // $deliverOn into deliver_on; null keeps property names as declared.
+    'field_case' => 'snake',
+
 ];
