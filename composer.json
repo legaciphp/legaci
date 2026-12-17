@@ -20,12 +20,15 @@
     ],
     "autoload": {
         "psr-4": {
-            "App\\": "app/"
+            "App\\": "app/",
+            "Kernel\\": "kernel/",
+            "Accounts\\": "modules/Accounts/src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Tests\\": "tests/"
+            "Tests\\": "tests/",
+            "Accounts\\Tests\\": "modules/Accounts/tests/"
         }
     },
     "scripts": {

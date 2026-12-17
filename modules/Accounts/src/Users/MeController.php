@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Users;
+namespace Accounts\Users;
 
 use Legaci\Auth\Auth;
 use Legaci\Routing\Attributes\Get;

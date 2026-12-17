@@ -13,20 +13,23 @@ Until `legaci/legaci` is on Packagist, clone this repository and run `composer i
 
 ## Layout
 
-Group each feature's code in its own folder under `app/`, such as `app/Users/`. Controllers declare their routes with attributes, so there's no routes file to keep in sync. `php legaci make:controller Users/UserController` creates one.
+A Legaci app is a set of modules. Each module in `modules/` owns its routes, input and output classes, services, migrations, and tests, and other modules may use only its `Contracts\` and `Events\` classes. `php legaci modules:check` enforces that. Inside a module, code is grouped by feature, and controllers declare their routes with attributes.
 
 | Path | Purpose |
 | --- | --- |
-| `app/` | Your code (`App\` namespace), one folder per feature |
-| `app/Console/Commands/` | Commands for the `legaci` tool, discovered automatically |
-| `app/Providers/` | Service providers that bind services into the container |
-| `bootstrap/app.php` | Configures the application: routing, middleware |
-| `bootstrap/providers.php` | Service providers to register |
+| `modules/Accounts/` | The starter's module: users, API tokens, and `GET /me` |
+| `modules/<Name>/src/` | The module's code (namespace `<Name>\`), with `<Name>Module.php` declaring its prefix, dependencies, and event listeners |
+| `modules/<Name>/database/migrations/` | The module's SQL migrations |
+| `modules/<Name>/tests/` | The module's tests |
+| `kernel/` | Shared foundations any module may use, such as money (namespace `Kernel\`); it may use no module |
+| `app/` | App-wide code only: the status endpoint, commands, and service providers |
+| `bootstrap/app.php` | Configures the application: modules, routing, middleware |
 | `config/` | Config files, read with `config('app.name')` |
-| `database/migrations/` | SQL migrations, run with `php legaci migrate` |
 | `public/index.php` | HTTP entry point |
 | `storage/` | Logs, cache, and the SQLite database |
 | `legaci` | The command-line tool: `php legaci list` |
+
+`php legaci make:module Billing` creates a module, then `php legaci make:controller Billing/Invoices/InvoiceController` adds a controller to it.
 
 Run `php legaci migrate` to create the SQLite database with its `users` and `api_tokens` tables. `php legaci token:create 1` issues a token for user 1, and `GET /me` with `Authorization: Bearer <token>` returns that user.
 
