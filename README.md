@@ -23,9 +23,12 @@ Group each feature's code in its own folder under `app/`, such as `app/Users/`. 
 | `bootstrap/app.php` | Configures the application: routing, middleware |
 | `bootstrap/providers.php` | Service providers to register |
 | `config/` | Config files, read with `config('app.name')` |
+| `database/migrations/` | SQL migrations, run with `php legaci migrate` |
 | `public/index.php` | HTTP entry point |
-| `storage/` | Logs and cache |
+| `storage/` | Logs, cache, and the SQLite database |
 | `legaci` | The command-line tool: `php legaci list` |
+
+Run `php legaci migrate` to create the SQLite database with its `users` and `api_tokens` tables. `php legaci token:create 1` issues a token for user 1, and `GET /me` with `Authorization: Bearer <token>` returns that user.
 
 Your API's OpenAPI document is served at `/openapi.json`, generated from your controllers and input and output classes. `php legaci openapi:export --output=openapi.json` writes it to a file. `php legaci sdk:typescript --output=sdk/client.ts` generates a typed TypeScript client from it.
 
