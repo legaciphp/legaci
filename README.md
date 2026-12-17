@@ -11,14 +11,15 @@ curl http://127.0.0.1:8000/
 
 ## Layout
 
-A Legaci app is a set of modules. Each module in `modules/` owns its routes, input and output classes, services, migrations, and tests, and other modules may use only its `Contracts\` and `Events\` classes. `php legaci modules:check` enforces that. Inside a module, code is grouped by feature, and controllers declare their routes with attributes.
+A Legaci app is a set of business domains, and each domain is a set of modules. Each module owns its routes, input and output classes, services, migrations, and tests, and other modules may use only its `Contracts\` and `Events\` classes. A module may depend on a module in another domain only when its domain lists that domain. `php legaci modules:check` enforces both. Inside a module, code is grouped by feature, and controllers declare their routes with attributes.
 
 | Path | Purpose |
 | --- | --- |
-| `modules/Accounts/` | The starter's module: users, API tokens, and `GET /me` |
-| `modules/<Name>/src/` | The module's code (namespace `<Name>\`), with `<Name>Module.php` declaring its prefix, dependencies, and event listeners |
-| `modules/<Name>/database/migrations/` | The module's SQL migrations |
-| `modules/<Name>/tests/` | The module's tests |
+| `domains/Identity/` | The starter's domain, with `IdentityDomain.php` declaring its prefix, host, and the domains it depends on |
+| `domains/Identity/Accounts/` | The starter's module: users, API tokens, and `GET /me` |
+| `domains/<Domain>/<Name>/src/` | A module's code (namespace `<Name>\`), with `<Name>Module.php` declaring its prefix, dependencies, and event listeners |
+| `domains/<Domain>/<Name>/database/migrations/` | The module's SQL migrations |
+| `domains/<Domain>/<Name>/tests/` | The module's tests |
 | `kernel/` | Shared foundations any module may use, such as money (namespace `Kernel\`); it may use no module |
 | `app/` | App-wide code only: the status endpoint, commands, and service providers |
 | `bootstrap/app.php` | Configures the application: modules, routing, middleware |
@@ -27,7 +28,7 @@ A Legaci app is a set of modules. Each module in `modules/` owns its routes, inp
 | `storage/` | Logs, cache, and the SQLite database |
 | `legaci` | The command-line tool: `php legaci list` |
 
-`php legaci make:module Billing` creates a module, then `php legaci make:controller Billing/Invoices/InvoiceController` adds a controller to it.
+`php legaci make:module Commerce/Billing` creates the Billing module in a new Commerce domain, then `php legaci make:controller Billing/Invoices/InvoiceController` adds a controller to it.
 
 Run `php legaci migrate` to create the SQLite database with its `users` and `api_tokens` tables, then `php legaci accounts:demo-user` to add a user to try the API with. `php legaci token:create 1` issues a token for user 1, and `GET /me` with `Authorization: Bearer <token>` returns that user.
 
