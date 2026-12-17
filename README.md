@@ -27,6 +27,6 @@ Group each feature's code in its own folder under `app/`, such as `app/Users/`. 
 | `storage/` | Logs and cache |
 | `legaci` | The command-line tool: `php legaci list` |
 
-Your API's OpenAPI document is served at `/openapi.json`, generated from your controllers and input and output classes. `php legaci openapi:export --output=openapi.json` writes it to a file.
+Your API's OpenAPI document is served at `/openapi.json`, generated from your controllers and input and output classes. `php legaci openapi:export --output=openapi.json` writes it to a file. `php legaci sdk:typescript --output=sdk/client.ts` generates a typed TypeScript client from it.
 
 Run the tests with `composer test`.
