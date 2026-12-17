@@ -30,7 +30,7 @@ A Legaci app is a set of business domains, and each domain is a set of modules. 
 
 `php legaci make:module Commerce/Billing` creates the Billing module in a new Commerce domain, then `php legaci make:controller Billing/Invoices/InvoiceController` adds a controller to it.
 
-Run `php legaci migrate` to create the SQLite database with its `users` and `api_tokens` tables, then `php legaci accounts:demo-user` to add a user to try the API with. `php legaci token:create 1` issues a token for user 1, and `GET /me` with `Authorization: Bearer <token>` returns that user.
+Run `php legaci migrate` to create the SQLite database with its `users` and `api_tokens` tables, then `php legaci accounts:demo-user` to add a user to try the API with; it prints the user's email and a new random password. `POST /auth/login` with `{"email": ..., "password": ...}` returns a bearer token and the user, `GET /me` with `Authorization: Bearer <token>` returns that user, and `POST /auth/logout` revokes the token. `php legaci token:create 1` issues a token for user 1 without a password.
 
 Your API's OpenAPI document is served at `/openapi.json`, generated from your controllers and input and output classes. `php legaci openapi:export --output=openapi.json` writes it to a file. `php legaci sdk:typescript --output=sdk/client.ts` generates a typed TypeScript client from it.
 
