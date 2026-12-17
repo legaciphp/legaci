@@ -5,7 +5,7 @@ A new API built on [Legaci](https://github.com/legaciphp/framework), an API-firs
 ```bash
 composer create-project legaci/legaci my-api
 cd my-api
-php artisan serve
+php legaci serve
 curl http://127.0.0.1:8000/
 ```
 
@@ -13,15 +13,18 @@ Until `legaci/legaci` is on Packagist, clone this repository and run `composer i
 
 ## Layout
 
+Group each feature's code in its own folder under `app/`, such as `app/Users/`. Controllers declare their routes with attributes, so there's no routes file to keep in sync. `php legaci make:controller Users/UserController` creates one.
+
 | Path | Purpose |
 | --- | --- |
-| `app/` | Your code (`App\` namespace): controllers, providers, commands |
-| `bootstrap/app.php` | Configures the application: routes, middleware, providers |
+| `app/` | Your code (`App\` namespace), one folder per feature |
+| `app/Console/Commands/` | Commands for the `legaci` tool, discovered automatically |
+| `app/Providers/` | Service providers that bind services into the container |
+| `bootstrap/app.php` | Configures the application: routing, middleware |
 | `bootstrap/providers.php` | Service providers to register |
 | `config/` | Config files, read with `config('app.name')` |
-| `routes/api.php` | HTTP routes |
-| `routes/console.php` | Closure commands |
-| `public/index.php` | HTTP front controller |
-| `artisan` | Console entry point |
+| `public/index.php` | HTTP entry point |
+| `storage/` | Logs and cache |
+| `legaci` | The command-line tool: `php legaci list` |
 
 Run the tests with `composer test`.
