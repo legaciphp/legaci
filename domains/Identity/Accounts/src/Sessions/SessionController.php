@@ -20,7 +20,7 @@ final class SessionController
      * Sign in with an email and password, and get a bearer token, of the
      * kind config('auth.tokens') picks.
      */
-    #[Post('/auth/login', name: 'auth.login')]
+    #[Post('/auth/login', name: 'auth.login', errors: [401])]
     public function login(LoginInput $input): Session
     {
         $row = $this->db->selectOne('select id, password from users where email = ?', [$input->email]);

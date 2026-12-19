@@ -30,7 +30,7 @@ A Legaci app is a set of business domains, and each domain is a set of modules. 
 | `storage/` | Logs, cache, and the SQLite database |
 | `legaci` | The command-line tool: `php legaci list` |
 
-`php legaci make:module Commerce/Billing` creates the Billing module in a new Commerce domain, then `php legaci make:controller Billing/Invoices/InvoiceController` adds a controller to it.
+`php legaci make:module Commerce/Billing` creates the Billing module in a new Commerce domain, with a first test in its `tests` folder, then `php legaci make:controller Billing/Invoices/InvoiceController` adds a controller to it, with a test for its route.
 
 Run `php legaci migrate` to create the SQLite database with its `users` and `api_tokens` tables, then `php legaci accounts:demo-user` to add a user to try the API with; it prints the user's email and a new random password. `POST /auth/login` with `{"email": ..., "password": ...}` returns a bearer token and the user, `GET /me` with `Authorization: Bearer <token>` returns that user, and `POST /auth/logout` revokes the token. `php legaci token:create 1` issues a token for user 1 without a password.
 
@@ -38,4 +38,18 @@ Your API's OpenAPI document is served at `/openapi.json`, generated from your co
 
 When you deploy, run `php legaci optimize` to cache your routes; `php legaci optimize:clear` removes the cache. In production, run it under [FrankenPHP](https://frankenphp.dev)'s worker mode, which boots the app once and keeps it in memory: `frankenphp php-server --root public --worker public/index.php`. `public/index.php` detects worker mode by itself, and the same file still works under PHP-FPM or `php legaci serve`.
 
-Run the tests with `composer test`.
+Run the tests with `composer test`. Tests extend `Tests\TestCase`, which gives each test the app on its own migrated SQLite database and sends JSON requests with `get()`, `post()`, and `actingAs()`. Every response is also checked against your OpenAPI document. The tests in `domains/Identity/Accounts/tests` show the pattern:
+
+```php
+class MeTest extends TestCase
+{
+    public function test_me_answers_with_the_signed_in_user(): void
+    {
+        $this->command('accounts:demo-user');
+
+        $this->actingAs(1)->get('/me')->assertOk()->assertJsonPath('email', 'demo@example.com');
+    }
+}
+```
+
+An action that answers an error itself, such as `abort(404)`, declares it on its route with `errors: [404]` so the document, the TypeScript client, and the contract check know about it.
