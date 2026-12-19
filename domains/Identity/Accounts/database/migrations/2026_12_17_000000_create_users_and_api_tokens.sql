@@ -14,3 +14,7 @@ create table api_tokens (
     created_at varchar(32) not null,
     last_used_at varchar(32)
 );
+
+-- down
+drop table api_tokens;
+drop table users;

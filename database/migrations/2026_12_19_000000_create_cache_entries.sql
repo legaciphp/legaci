@@ -4,3 +4,6 @@ create table cache_entries (
     value text not null,
     expires_at integer
 );
+
+-- down
+drop table cache_entries;
