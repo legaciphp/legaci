@@ -36,7 +36,7 @@ Run `php legaci migrate` to create the SQLite database with its `users` and `api
 
 Your API's OpenAPI document is served at `/openapi.json`, generated from your controllers and input and output classes. `php legaci openapi:export --output=openapi.json` writes it to a file. `php legaci sdk:typescript --output=sdk/client.ts` generates a typed TypeScript client from it.
 
-Queued jobs wait in the database until a worker runs them, so in production also keep `php legaci queue:work` running under systemd or supervisord. Set `QUEUE_CONNECTION=sync` to run jobs inside the request instead, with no worker.
+Queued jobs wait in the database until a worker runs them, so in production also keep `php legaci queue:work` running under systemd or supervisord. Set `QUEUE_CONNECTION=sync` to run jobs inside the request instead, with no worker. Email goes to the log until you set `MAIL_DSN` in `.env`, such as `smtp://user:pass@smtp.example.com:587`; in tests it's kept in memory, and `$this->sentEmails()` returns it.
 
 When you deploy, run `php legaci optimize` to cache your routes; `php legaci optimize:clear` removes the cache. In production, run it under [FrankenPHP](https://frankenphp.dev)'s worker mode, which boots the app once and keeps it in memory: `frankenphp php-server --root public --worker public/index.php`. `public/index.php` detects worker mode by itself, and the same file still works under PHP-FPM or `php legaci serve`.
 
