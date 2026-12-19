@@ -2,7 +2,7 @@
 create table cache_entries (
     name varchar(255) primary key,
     value text not null,
-    expires_at integer
+    expires_at bigint
 );
 
 -- down
