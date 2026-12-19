@@ -14,7 +14,7 @@ return [
     'headers' => ['Accept', 'Authorization', 'Content-Type'],
 
     // Response headers browsers may read besides the simple ones.
-    'exposed_headers' => [],
+    'exposed_headers' => ['Retry-After', 'RateLimit-Limit', 'RateLimit-Remaining', 'RateLimit-Reset'],
 
     // Whether browsers may send cookies. Bearer tokens don't need it.
     'credentials' => false,

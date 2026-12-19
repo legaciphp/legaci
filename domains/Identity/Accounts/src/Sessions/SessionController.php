@@ -7,6 +7,7 @@ use Legaci\Auth\Jwt;
 use Legaci\Auth\Tokens;
 use Legaci\Auth\TokenVerifier;
 use Legaci\Database\Connection;
+use Legaci\Http\RateLimit;
 use Legaci\Http\Request;
 use Legaci\Routing\Attributes\Post;
 
@@ -19,8 +20,11 @@ final class SessionController
     /**
      * Sign in with an email and password, and get a bearer token, of the
      * kind config('auth.tokens') picks.
+     *
+     * Ten tries a minute per IP address slows down password guessing.
      */
     #[Post('/auth/login', name: 'auth.login', errors: [401])]
+    #[RateLimit(10, per: 'minute')]
     public function login(LoginInput $input): Session
     {
         $row = $this->db->selectOne('select id, password from users where email = ?', [$input->email]);
