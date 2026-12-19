@@ -11,19 +11,19 @@ class SessionTest extends TestCase
         preg_match('/with password ([0-9a-f]{16})/', $this->command('accounts:demo-user'), $match);
         $password = $match[1] ?? $this->fail('accounts:demo-user should print the password.');
 
-        $this->post('/auth/login', ['email' => 'demo@example.com', 'password' => 'wrong'])->assertUnauthorized();
-        $this->post('/auth/login', ['email' => 'nobody@example.com', 'password' => $password])->assertUnauthorized();
-        $this->post('/auth/login', ['email' => 'not an email', 'password' => ''])
+        $this->post($this->url('auth.login'), ['email' => 'demo@example.com', 'password' => 'wrong'])->assertUnauthorized();
+        $this->post($this->url('auth.login'), ['email' => 'nobody@example.com', 'password' => $password])->assertUnauthorized();
+        $this->post($this->url('auth.login'), ['email' => 'not an email', 'password' => ''])
             ->assertInvalid(['email' => 'Must be a valid email address.', 'password' => 'Enter your password.']);
 
-        $session = $this->post('/auth/login', ['email' => ' demo@example.com ', 'password' => $password])
+        $session = $this->post($this->url('auth.login'), ['email' => ' demo@example.com ', 'password' => $password])
             ->assertOk()
             ->assertJsonPath('user.email', 'demo@example.com');
         $this->assertArrayNotHasKey('password', $session->json('user'));
         $token = $session->json('token');
 
-        $this->withToken($token)->get('/me')->assertOk();
-        $this->withToken($token)->post('/auth/logout')->assertNoContent();
-        $this->withToken($token)->get('/me')->assertUnauthorized();
+        $this->withToken($token)->get($this->url('users.me'))->assertOk();
+        $this->withToken($token)->post($this->url('auth.logout'))->assertNoContent();
+        $this->withToken($token)->get($this->url('users.me'))->assertUnauthorized();
     }
 }
