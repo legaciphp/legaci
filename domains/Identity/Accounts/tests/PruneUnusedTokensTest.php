@@ -2,6 +2,7 @@
 
 namespace Accounts\Tests;
 
+use Accounts\Tests\Factories\UserFactory;
 use Accounts\Tokens\PruneUnusedTokens;
 use Legaci\Database\Connection;
 use Legaci\Schedule\Schedule;
@@ -11,7 +12,7 @@ class PruneUnusedTokensTest extends TestCase
 {
     public function test_it_deletes_only_tokens_unused_for_90_days(): void
     {
-        $this->command('accounts:demo-user');
+        $user = $this->factory(UserFactory::class)->create();
         $db = $this->app()->make(Connection::class);
         $daysAgo = fn (int $days) => gmdate('Y-m-d H:i:s', time() - $days * 86400);
 
@@ -21,7 +22,7 @@ class PruneUnusedTokensTest extends TestCase
             'new, never used' => [$daysAgo(10), null],
             'old, never used' => [$daysAgo(91), null],
         ] as $name => [$created, $used]) {
-            $db->insert('api_tokens', ['user_id' => 1, 'name' => $name, 'hash' => hash('sha256', $name), 'created_at' => $created, 'last_used_at' => $used]);
+            $db->insert('api_tokens', ['user_id' => $user['id'], 'name' => $name, 'hash' => hash('sha256', $name), 'created_at' => $created, 'last_used_at' => $used]);
         }
 
         $this->app()->call([new PruneUnusedTokens(), '__invoke']);

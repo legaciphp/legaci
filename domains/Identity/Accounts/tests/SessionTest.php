@@ -8,7 +8,11 @@ class SessionTest extends TestCase
 {
     public function test_the_demo_user_signs_in_and_out(): void
     {
-        preg_match('/with password ([0-9a-f]{16})/', $this->command('accounts:demo-user'), $match);
+        $this->command('accounts:demo-user');
+        // A second run reuses the demo user and gives it a new password.
+        $output = $this->command('accounts:demo-user');
+        $this->assertStringContainsString('Demo user 1 is demo@example.com', $output);
+        preg_match('/with password ([0-9a-f]{16})/', $output, $match);
         $password = $match[1] ?? $this->fail('accounts:demo-user should print the password.');
 
         $this->post($this->url('auth.login'), ['email' => 'demo@example.com', 'password' => 'wrong'])->assertUnauthorized();

@@ -50,11 +50,13 @@ class MeTest extends TestCase
 {
     public function test_me_answers_with_the_signed_in_user(): void
     {
-        $this->command('accounts:demo-user');
+        $user = $this->factory(UserFactory::class)->create(['name' => 'Ada']);
 
-        $this->actingAs(1)->get('/me')->assertOk()->assertJsonPath('email', 'demo@example.com');
+        $this->actingAs($user['id'])->get('/me')->assertOk()->assertJsonPath('name', 'Ada');
     }
 }
 ```
+
+`UserFactory`, in the Accounts module's `tests/Factories`, inserts a user with values that satisfy the table, so a test sets only what it's about. `php legaci make:factory Billing/Invoice` creates a factory for another table.
 
 An action that answers an error itself, such as `abort(404)`, declares it on its route with `errors: [404]` so the document, the TypeScript client, and the contract check know about it.

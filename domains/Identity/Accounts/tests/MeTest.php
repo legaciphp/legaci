@@ -2,6 +2,7 @@
 
 namespace Accounts\Tests;
 
+use Accounts\Tests\Factories\UserFactory;
 use Tests\TestCase;
 
 class MeTest extends TestCase
@@ -13,9 +14,11 @@ class MeTest extends TestCase
 
     public function test_me_answers_with_the_signed_in_user(): void
     {
-        $this->command('accounts:demo-user');
-        $this->assertStringContainsString('Demo user 1 is demo@example.com', $this->command('accounts:demo-user'));
+        $user = $this->factory(UserFactory::class)->create(['name' => 'Ada']);
 
-        $this->actingAs(1)->get($this->url('users.me'))->assertOk()->assertJsonPath('email', 'demo@example.com');
+        $this->actingAs($user['id'])->get($this->url('users.me'))
+            ->assertOk()
+            ->assertJsonPath('name', 'Ada')
+            ->assertJsonPath('email', $user['email']);
     }
 }
