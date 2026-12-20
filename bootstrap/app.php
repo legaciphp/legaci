@@ -8,6 +8,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         controllers: __DIR__.'/../app',
         health: '/up',
+        ready: '/ready',
         openapi: '/openapi.json',
     )
     ->withMiddleware(function (Middleware $middleware) {
