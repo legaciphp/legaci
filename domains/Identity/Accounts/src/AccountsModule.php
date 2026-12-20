@@ -19,6 +19,9 @@ final class AccountsModule extends Module
     /** Events from any module, to invokable listener classes. */
     protected array $listen = [];
 
+    /** Invokable #[Scheduled] tasks, run by `php legaci schedule:run`. */
+    protected array $schedule = [Tokens\PruneUnusedTokens::class];
+
     public function register(): void
     {
         //
